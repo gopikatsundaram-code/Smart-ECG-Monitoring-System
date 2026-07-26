@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart ECG Monitoring Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <img src="https://cdn-icons-png.flaticon.com/512/2785/2785482.png"
+     alt="Hospital Logo"
+     width="70">
+    <h1>❤️ Smart ECG Monitoring Dashboard</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="reports.html">Reports</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+<button id="darkModeBtn" onclick="toggleDarkMode()">
+    🌙 Dark Mode
+</button>
+</header>
+<div class="connection-status">
+    🟢 Device Connected | Last Sync:
+    <span id="syncTime">Loading...</span>
+</div>
+
+<div class="dashboard">
+
+    <!-- Patient Information -->
+    <div class="box" style="width:100%;">
+        <h2>👤 Patient Information</h2>
+
+        <p><strong>Name:</strong> Gopika</p>
+        <p><strong>Patient ID:</strong> ECG001</p>
+        <p><strong>Age:</strong> 21</p>
+        <p><strong>Gender:</strong> Female</p>
+
+        <p><strong>Status:</strong>
+            <span id="status">🟢 Normal</span>
+        </p>
+
+        <p><strong>Date & Time:</strong>
+            <span id="dateTime">Loading...</span>
+        </p>
+        <p><strong>Doctor:</strong> Dr. Rajesh Kumar</p>
+
+<p><strong>Hospital:</strong> SNS Medical Centre</p>
+
+<p><strong>Sensor Status:</strong>
+    <span id="sensorStatus" style="color:green;">🟢 Connected</span>
+</p>
+
+<p><strong>Last Updated:</strong>
+    <span id="lastUpdated">Loading...</span>
+</p>
+    </div>
+
+    <!-- Emergency Alert -->
+    <div class="box" id="alertBox" style="width:100%; display:none; background:#ffe5e5;">
+        <h2 style="color:red;">🚨 Emergency Alert</h2>
+
+        <p id="alertMessage"
+           style="font-size:22px; font-weight:bold; color:red;">
+        </p>
+    </div>
+
+    <!-- Heart Rate -->
+    <div class="box">
+        <h2>❤️ Heart Rate</h2>
+        <h1 id="bpmValue">78 BPM</h1>
+    </div>
+
+    <!-- Blood Pressure -->
+    <div class="box">
+        <h2>🩺 Blood Pressure</h2>
+        <h1 id="bpValue">120 / 80</h1>
+    </div>
+
+    <!-- Oxygen Level -->
+    <div class="box">
+        <h2>🫁 Oxygen Level</h2>
+        <h1 id="oxygenValue">98%</h1>
+    </div>
+
+    <!-- Temperature -->
+    <div class="box">
+        <h2>🌡️ Temperature</h2>
+        <h1 id="tempValue">36.8°C</h1>
+    </div>
+
+    
+
+<!-- Health Summary -->
+<div class="box" style="width:100%;">
+
+    <h2>📋 Health Summary</h2>
+
+    <p>❤️ Heart Rate :
+        <strong id="summaryBpm">78 BPM</strong>
+    </p>
+
+    <p>🩺 Blood Pressure :
+        <strong id="summaryBP">120 / 80</strong>
+    </p>
+
+    <p>🫁 Oxygen Level :
+        <strong id="summaryOxygen">98%</strong>
+    </p>
+
+    <p>🌡️ Temperature :
+        <strong id="summaryTemp">36.8°C</strong>
+    </p>
+
+</div>
+
+<!-- ECG Waveform -->
+<div class="box" style="width:100%;">
+    <h2>💓 Live ECG Waveform</h2>
+    <canvas id="ecgChart"></canvas>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Health Report</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>📋 Patient Health Report</h1>
+
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="reports.html">Reports</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<button id="darkModeBtn" onclick="toggleDarkMode()">
+    🌙 Dark Mode
+</button>
+</header>
+
+<div class="dashboard">
+
+    <div class="box" style="width:80%;">
+
+        <h2>📄 Patient Report</h2>
+
+        <p><strong>Name:</strong> Gopika</p>
+        <p><strong>Patient ID:</strong> ECG001</p>
+        <p><strong>Age:</strong> 21</p>
+        <p><strong>Gender:</strong> Female</p>
+
+        <hr><br>
+
+        <p><strong>Heart Rate:</strong> 72 BPM</p>
+        <p><strong>Blood Pressure:</strong> 120 / 80 mmHg</p>
+        <p><strong>Oxygen Level:</strong> 98%</p>
+        <p><strong>Temperature:</strong> 36.8°C</p>
+
+        <p><strong>Status:</strong>
+            <span style="color:green;">Healthy</span>
+        </p>
+
+        <br>
+
+        <button onclick="downloadReport()">📥 Download Report</button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

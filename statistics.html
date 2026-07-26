@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Statistics</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+
+    <h1>📊 Health Statistics Dashboard</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="reports.html">Reports</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+</header>
+
+<div class="dashboard">
+
+    <div class="box" style="width:100%;">
+        <h2>❤️ Weekly Heart Rate</h2>
+        <canvas id="heartChart"></canvas>
+    </div>
+
+    <div class="box" style="width:100%;">
+        <h2>🩺 Blood Pressure Trend</h2>
+        <canvas id="bpChart"></canvas>
+    </div>
+
+    <div class="box" style="width:100%;">
+        <h2>🫁 Oxygen Level Trend</h2>
+        <canvas id="oxygenChart"></canvas>
+    </div>
+
+    <div class="box" style="width:100%;">
+        <h2>🌡️ Temperature Trend</h2>
+        <canvas id="tempChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+
+const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+// Heart Rate
+new Chart(document.getElementById("heartChart"),{
+type:"line",
+data:{
+labels:days,
+datasets:[{
+label:"Heart Rate",
+data:[72,75,74,78,76,73,77],
+borderColor:"red",
+borderWidth:3,
+fill:false,
+tension:0.4
+}]
+},
+options:{responsive:true}
+});
+
+// Blood Pressure
+new Chart(document.getElementById("bpChart"),{
+type:"line",
+data:{
+labels:days,
+datasets:[{
+label:"Systolic BP",
+data:[118,120,122,119,121,123,120],
+borderColor:"blue",
+borderWidth:3,
+fill:false,
+tension:0.4
+}]
+},
+options:{responsive:true}
+});
+
+// Oxygen
+new Chart(document.getElementById("oxygenChart"),{
+type:"line",
+data:{
+labels:days,
+datasets:[{
+label:"Oxygen %",
+data:[98,99,98,97,99,98,98],
+borderColor:"green",
+borderWidth:3,
+fill:false,
+tension:0.4
+}]
+},
+options:{responsive:true}
+});
+
+// Temperature
+new Chart(document.getElementById("tempChart"),{
+type:"line",
+data:{
+labels:days,
+datasets:[{
+label:"Temperature",
+data:[36.6,36.7,36.8,36.9,36.7,36.8,36.6],
+borderColor:"orange",
+borderWidth:3,
+fill:false,
+tension:0.4
+}]
+},
+options:{responsive:true}
+});
+
+</script>
+
+</body>
+</html>
